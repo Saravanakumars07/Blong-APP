@@ -5,7 +5,7 @@ export default function Navbar() {
   const logout = () => { localStorage.clear(); navigate('/login'); };
   return (
     <nav>
-      <Link to="/">XBlog</Link>
+      <Link to="/">Blog App</Link>
       <Link to="/">Home</Link>
       {user ? <>
         <Link to="/dashboard">Dashboard</Link>

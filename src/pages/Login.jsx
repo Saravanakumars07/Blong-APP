@@ -33,8 +33,9 @@ export default function Login() {
         <input type="password" name="password" placeholder="Password" value={form.password} onChange={handleChange} required />
         <button type="submit">Login</button>
       </form>
-      <button onClick={googleLogin}>Continue with Google</button>
-      <p>Don't have an account? <a href="/signup">Signup</a></p>
+      <button type ="button" onClick={() => navigate('/signup')}>Signup</button>
+      <p><button onClick={googleLogin}>Sign in with Google</button>
+       </p>
     </div>
   );
 }
