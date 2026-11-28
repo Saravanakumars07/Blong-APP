@@ -1,81 +1,76 @@
-/* ===== Global ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8f9fa; color: #222; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #0c0c0c; color: #f7f7f7; }
 a { text-decoration: none; color: inherit; }
 
-/* ===== Navbar - Like Image ===== */
+/* Navbar - Logo LEFT, Links RIGHT */
 nav {
-  display: flex; align-items: center; gap: 24px;
-  background: #fff; padding: 16px 32px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex; align-items: center;
+  background: #080808; padding: 16px 32px;
   position: sticky; top: 0; z-index: 10;
 }
-nav a:first-child { font-size: 24px; font-weight: 800; color: #111; }
-nav a { font-size: 15px; font-weight: 500; color: #333; }
-nav a:hover { color: #2563eb; }
-nav span { margin-left: auto; font-weight: 600; }
-nav button {
+nav a:first-child { font-size: 15px; font-weight: 100; color: #f7f7f7; }
+.nav-links {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 24px;
+}
+.nav-links a { font-size: 15px; font-weight: 100; color: #ccc; }
+.nav-links a:hover { color: #2563eb; }
+.nav-links span { font-weight: 500; }
+.nav-links button {
   background: #ef4444; color: #fff; border: none;
   padding: 8px 16px; border-radius: 6px; cursor: pointer;
 }
 
-/* ===== Page Container ===== */
-div:has(> h1) { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
-
-/* ===== Home - Explore Posts ===== */
-h1 { font-size: 28px; margin-bottom: 16px; }
+/* Layout */
+h1 { font-size: 28px; margin: 20px 0 16px; text-align: center; color: #fff; }
 h2 { font-size: 20px; margin: 16px 0 8px; }
+p { text-align: center; margin: 8px 0; }
 
-/* Search + Filter Row */
+/* Search */
 input[name="search"], input[name="tag"] {
-  padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px;
+  padding: 10px 12px; border: none; border-radius: 6px;
   width: 280px; margin-right: 8px; font-size: 14px;
-}
-button { cursor: pointer; }
-
-/* Post Card */
-div:has(> h2) + div, div > div:has(h2) {
-  background: #fff; border-radius: 12px; padding: 16px;
-  margin-bottom: 16px; box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+  background: #fff; color: #000;
 }
 
-/* ===== Forms - Signup / Login / Create Post ===== */
+/* Forms - Image 2 Style */
 form {
-  background: #fff; padding: 24px; border-radius: 12px;
-  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
-  display: flex; flex-direction: column; gap: 10px;
-  max-width: 500px; margin: 0 auto;
+  background: #0a0a0a; padding: 24px; border-radius: 12px;
+  display: flex; flex-direction: column; gap: 14px;
+  max-width: 500px; margin: 20px auto;
 }
-form label { font-weight: 600; font-size: 14px; margin-top: 6px; }
+form label { font-weight: 600; font-size: 14px; color: #fff; }
 form input, form textarea {
-  padding: 11px 12px; border: 1px solid #ddd; border-radius: 6px;
+  padding: 12px; border: none; border-radius: 6px;
   font-size: 14px; width: 100%; font-family: inherit;
+  background: #ffffff; color: #000;
 }
+form input::placeholder, form textarea::placeholder { color: #888; }
 form textarea { min-height: 120px; resize: vertical; }
+form input[type="file"] {
+  background: transparent; color: #fff;
+  border: 1px solid #fff; padding: 10px;
+}
+
+/* Sign Up / Create Post button - PINK */
 form button[type="submit"] {
-  background: #2563eb; color: #fff; border: none;
+  background: #ffa5e1; color: #fff; border: none;
   padding: 12px; border-radius: 6px; font-size: 15px;
-  font-weight: 600; margin-top: 10px;
-}
-form button[type="submit"]:hover { background: #1d4ed8; }
-
-/* Google Button */
-button:not([type="submit"]) {
-  background: #fff; border: 1px solid #ddd; padding: 10px 16px;
-  border-radius: 6px; font-size: 14px; margin-top: 12px;
+  font-weight: 700; margin-top: 6px; cursor: pointer;
 }
 
-/* ===== Dashboard / Profile ===== */
+/* Google button - WHITE */
+form button[type="button"] {
+  background: #ffffff; color: #000; border: none;
+  padding: 10px; border-radius: 4px; font-size: 14px;
+  font-weight: 500; cursor: pointer;
+}
+
+img { border-radius: 8px; max-width: 100%; }
 img[alt="avatar"] { border-radius: 50%; object-fit: cover; }
 
-/* ===== Post View ===== */
-img { border-radius: 8px; max-width: 100%; }
-
-/* ===== Admin ===== */
-h1 + h2 { margin-top: 20px; }
-
-/* Mobile */
 @media (max-width: 600px) {
   nav { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  .nav-links { margin-left: 0; flex-wrap: wrap; gap: 12px; }
   input[name="search"], input[name="tag"] { width: 100%; margin-bottom: 8px; }
 }

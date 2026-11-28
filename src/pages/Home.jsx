@@ -14,9 +14,10 @@ export default function Home() {
     <div>
       <h1>Home</h1>
       <input type="text" name="search" placeholder="Search posts..." value={search} onChange={e=>setSearch(e.target.value)} />
-      <button onClick={fetchPosts}>Search</button>
-      <input type="text" name="tag" placeholder="Filter by tag" value={tag} onChange={e=>setTag(e.target.value)} />
-      <button onClick={fetchPosts}>Filter</button>
+    {/* <button onClick={fetchPosts}>Search</button>*/}
+      
+      <input type="text" name="tag" placeholder="Filter by tag" value={tag} onChange={e=>setTag(e.target.value)} /> 
+      {/* <button onClick={fetchPosts}>Filter</button> */}
       {posts.map(p=>(
         <div key={p._id}>
           <h2>{p.title}</h2>
