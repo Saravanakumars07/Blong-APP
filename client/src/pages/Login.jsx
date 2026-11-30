@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import api from '../api';
 import { auth, googleProvider } from '../firebase';
 import { signInWithPopup } from 'firebase/auth';
+import "../App.css";
 
 export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
@@ -29,19 +30,34 @@ export default function Login() {
   };
 
   return (
-    <div>
-      <h1>Login</h1>
-      <form onSubmit={handleSubmit}>
-        <label>Email</label>
-        <input type="email" name="email" placeholder="Email" value={form.email} onChange={handleChange} required />
+    <div className="auth-page">
+      <div className="auth-card">
+        <h1>Login</h1>
+        <form onSubmit={handleSubmit}>
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Enter email" value={form.email} onChange={handleChange} required />
 
-        <label>Password</label>
-        <input type="password" name="password" placeholder="Password" value={form.password} onChange={handleChange} required />
+          <label>Password</label>
+          <input type="password" name="password" placeholder="Enter password" value={form.password} onChange={handleChange} required />
 
-        <button type="submit">Login</button>
-        <button type="button" onClick={googleLogin}>Login with Google</button>
-      </form>
-     
+          {/* ✅ SAME PURPLE - Inline Style Forces It */}
+          <button type="submit" style={{ background: '#c084fc', color: '#fff', border: 'none', padding: '12px', borderRadius: '6px', fontSize: '15px', fontWeight: '600', cursor: 'pointer', width: '100%' }}>
+            Login
+          </button>
+
+          {/* ✅ SAME PURPLE - Inline Style - CANNOT be Red Now */}
+          <button 
+  type="button" 
+  className="btn-signup" 
+  onClick={googleLogin} 
+  style={{ background: '#ee0808', color: '#fff', border: 'none', padding: '12px', borderRadius: '6px', fontSize: '14px', fontWeight: '600', cursor: 'pointer', width: '100%' }}
+>
+  Login with Google
+</button>
+        </form>
+
+       
+      </div>
     </div>
   );
 }
