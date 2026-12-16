@@ -22,7 +22,7 @@ Cypress.on("uncaught:exception", (err) => {
 
 // Custom command for API calls to the backend
 Cypress.Commands.add("backendRequest", (options) => {
-  const backendUrl = Cypress.env("backendUrl");
+ const backendUrl = Cypress.expose('backendUrl');
 
   // Modify URL to use the backend URL if it's a relative path
   if (options.url && options.url.startsWith("/")) {

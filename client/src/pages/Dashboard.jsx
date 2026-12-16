@@ -13,6 +13,12 @@ export default function Dashboard() {
       .finally(() => setLoading(false));
   }, []);
 
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this post?')) return;
+    await api.delete(`/posts/${id}`);
+    setPosts(posts.filter(p => p._id !== id));
+  };
+
   if (loading) return <p>Loading...</p>;
 
   return (
@@ -21,7 +27,6 @@ export default function Dashboard() {
         <h1>My Posts</h1>
         <Link to="/create">+ Create Post</Link>
       </div>
-
       {posts.length === 0 ? (
         <p>You have no posts yet.</p>
       ) : (
@@ -32,6 +37,8 @@ export default function Dashboard() {
             <Link to={`/post/${p._id}`}>View</Link>
             {' | '}
             <Link to={`/edit/${p._id}`}>Edit</Link>
+            {' | '}
+            <button onClick={() => handleDelete(p._id)}>Delete</button>
           </div>
         ))
       )}

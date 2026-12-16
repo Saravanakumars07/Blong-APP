@@ -17,6 +17,7 @@ describe('Blog App Frontend Tests', () => {
     cy.get('button[type="submit"]').click();
     cy.url().should('include', '/');
     cy.contains('Logout').should('be.visible');
+    cy.contains('Logout')
   });
 
   beforeEach(() => {
