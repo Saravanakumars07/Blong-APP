@@ -1,12 +1,28 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Profile() {
-  const saved = (() => {
+  const [saved, setSaved] = useState(() => {
     try { return JSON.parse(localStorage.getItem('user') || 'null'); }
     catch { return null; }
-  })();
-
+  });
   const [form, setForm] = useState({ name: saved?.name || '', avatar: saved?.avatar || '' });
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    fetch('http://localhost:5000/api/users/me', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(res => res.json())
+      .then(data => {
+        if (data.email) {
+          setSaved(data);
+          localStorage.setItem('user', JSON.stringify(data));
+          setForm({ name: data.name || '', avatar: data.avatar || '' });
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -21,8 +37,8 @@ export default function Profile() {
     const data = await res.json();
     if (data.email) {
       localStorage.setItem('user', JSON.stringify(data));
+      setSaved(data);
       alert('Profile updated!');
-      window.location.reload();
     }
   };
 
@@ -34,7 +50,6 @@ export default function Profile() {
       {saved.avatar && <img src={saved.avatar} alt="avatar" width="100" />}
       <h2>{saved.name}</h2>
       <p>{saved.email}</p>
-      
       <p>Total Posts: 0</p>
       <form onSubmit={handleSubmit}>
         <label>Name</label>
