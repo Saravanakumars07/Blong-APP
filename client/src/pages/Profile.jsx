@@ -34,6 +34,7 @@ export default function Profile() {
       {saved.avatar && <img src={saved.avatar} alt="avatar" width="100" />}
       <h2>{saved.name}</h2>
       <p>{saved.email}</p>
+      
       <p>Total Posts: 0</p>
       <form onSubmit={handleSubmit}>
         <label>Name</label>
